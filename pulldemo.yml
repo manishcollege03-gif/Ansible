@@ -1,0 +1,25 @@
+---
+- name: Local Ubuntu Configuration
+  hosts: localhost
+  connection: local
+  become: yes
+
+  tasks:
+
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install packages
+      apt:
+        name:
+          - nginx
+          - git
+          - curl
+        state: present
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
